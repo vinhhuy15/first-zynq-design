@@ -1,24 +1,23 @@
-# First Zynq Design (HW/SW Co-design)
+# First Zynq Design
 
-This repository contains a basic Hardware/Software (HW/SW) co-design project for a Zynq SoC platform (such as ZedBoard or PYNQ), focusing on configuring an AXI GPIO controller to blink 8 onboard LEDs.
+My first HW/SW co-design lab on the Zynq-7000: the ARM core drives an AXI GPIO block in the PL and blinks the 8 user LEDs on a ZedBoard every 500 ms.
 
-## Project Structure
+Tools: Vivado and Vitis 2025.2. Board: ZedBoard (`xc7z020clg484-1`).
 
-* **`first_zynq_design/`**: The AMD/Xilinx Vivado hardware design project folder. It includes the IP block design, system constraints, Zynq-7000 Processing System (PS) configuration, and the AXI GPIO peripheral.
-* **`first_zynq_design/first_zynq_system_wrapper.xsa`**: The exported Xilinx Shell Archive (`.xsa`) file containing hardware platform specifications used to initialize the software development environment.
-* **`LED_test/`**: The AMD/Xilinx Vitis application component workspace, which handles the software application code, hardware platform wrapper, and build outputs.
-* **`LED_test_tut_1C.c`**: A standalone C source file containing the application logic to initialize the GPIO driver, set pin directions to output, and run an infinite loop to blink the 8 LEDs with a 500ms delay.
+## What's in here
 
-## Getting Started
+- `first_zynq_design/`: Vivado project. The block design is Zynq PS + AXI GPIO (8 bits) + interconnect + reset.
+- `first_zynq_design/first_zynq_system_wrapper.xsa`: exported hardware, bitstream included.
+- `LED_test/src/LED_test_tut_1C.c`: the bare-metal app that toggles the LEDs.
 
-### 1. Hardware Development (Vivado)
-* Launch AMD/Xilinx Vivado.
-* Open the hardware project: `first_zynq_design/first_zynq_design.xpr`.
-* Review the Block Design to see how the Zynq PS and AXI GPIO are interconnected.
-* If modified, regenerate the bitstream and export the hardware platform (`.xsa`).
+Generated folders (`.gen`, `.runs`, the Vitis platform, build output) are not committed. Vivado and Vitis rebuild them.
 
-### 2. Software Development (Vitis)
-* Launch AMD/Xilinx Vitis.
-* Import or refer to the `LED_test` project component.
-* Ensure the project is linked with the exported `.xsa` platform.
-* Compile/Build the C application and load/run it on the target board to watch the 8 LEDs blink.
+## Running it
+
+1. Open `first_zynq_design/first_zynq_design.xpr` in Vivado. If you change the block design, run Generate Bitstream and export the hardware again (with bitstream).
+2. In Vitis, create a platform from `first_zynq_system_wrapper.xsa`, then create an empty application and add `LED_test/src/LED_test_tut_1C.c`. Alternatively, open `LED_test` as a component and point it at your new platform.
+3. Build, program the FPGA and run on the board. The LEDs should toggle twice a second.
+
+## License
+
+MIT
